@@ -1,0 +1,207 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8f6;
+    color: #493535;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+}
+
+nav h2 {
+    color: #b76e79;
+    font-size: 26px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493535;
+    margin-left: 25px;
+}
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: #f5dfe0;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #9d5965;
+}
+
+.hero p {
+    margin: 20px;
+    font-size: 20px;
+}
+
+.btn {
+    background: #a95f6b;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+section:not(.hero) {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+section h2 {
+    color: #a95f6b;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #493535;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.product {
+    background: white;
+    width: 280px;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+}
+
+.product img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product h3 {
+    margin-top: 15px;
+    color: #9d5965;
+}
+
+.product p {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.product button {
+    background: #a95f6b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin-top: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.product button:hover {
+    background: #80434e;
+}
+
+.details {
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 50px 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.details h1 {
+    color: #9d5965;
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.details h2 {
+    color: #b76e79;
+    margin: 15px 0;
+}
+
+.details h3 {
+    color: #9d5965;
+    margin: 25px 0 12px;
+}
+
+.details p {
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.details .btn {
+    display: inline-block;
+}
+
+#dressImage {
+    width: 320px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 20px auto;
+    display: block;
+    border: 3px solid #f5dfe0;
+}
+
+.styling-section {
+    margin-top: 50px;
+    padding: 30px;
+    background: #fff8f6;
+    border-radius: 15px;
+}
+
+.styling-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.style-card {
+    background: white;
+    padding: 22px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border-left: 5px solid #b76e79;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.style-card h3 {
+    color: #9d5965;
+    margin-bottom: 10px;
+}
+
+.style-card p {
+    color: #806060;
+}
