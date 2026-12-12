@@ -91,4 +91,15 @@ if (selectedDress && dresses[selectedDress]) {
     document.getElementById("dressPrice").textContent = dress.price;
     document.getElementById("dressDescription").textContent = dress.description;
     document.getElementById("dressImage").src = dress.image;
+const qrContainer = document.getElementById("dressQR");
+
+if (qrContainer && typeof QRCode !== "undefined") {
+    qrContainer.innerHTML = "";
+
+    new QRCode(qrContainer, {
+        text: window.location.href,
+        width: 180,
+        height: 180
+    });
+}
 }
