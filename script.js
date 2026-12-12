@@ -103,3 +103,26 @@ if (qrContainer && typeof QRCode !== "undefined") {
     });
 }
 }
+// Generate a separate QR code for every dress
+document.querySelectorAll(".product").forEach(function(card) {
+
+    const dressName = card.querySelector("h3").textContent;
+
+    const qrBox = document.createElement("div");
+    qrBox.className = "product-qr";
+
+    card.appendChild(qrBox);
+
+    const dressURL =
+        window.location.origin +
+        window.location.pathname.replace(/index\.html$/, "") +
+        "details.html?dress=" + encodeURIComponent(dressName);
+
+    if (typeof QRCode !== "undefined") {
+        new QRCode(qrBox, {
+            text: dressURL,
+            width: 120,
+            height: 120
+        });
+    }
+});
