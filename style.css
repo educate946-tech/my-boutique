@@ -251,3 +251,49 @@ footer {
     background: #64283c;
     transform: scale(1.05);
 }
+/* AI Fashion Assistant */
+.ai-assistant {
+    text-align: center;
+    margin: 40px 0 25px;
+    color: #8b3a52;
+}
+
+.ai-assistant h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.ai-assistant p {
+    color: #754653;
+    font-size: 16px;
+}
+
+.ai-style-card {
+    display: inline-block;
+    width: 250px;
+    margin: 15px;
+    padding: 15px;
+    background: #fff8f8;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+    text-align: center;
+    vertical-align: top;
+}
+
+.ai-style-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.ai-style-card h3 {
+    color: #8b3a52;
+    margin: 15px 0 8px;
+}
+
+.ai-style-card p {
+    color: #754653;
+    font-size: 14px;
+    line-height: 1.6;
+}
