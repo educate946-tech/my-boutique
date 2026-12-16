@@ -222,7 +222,35 @@ document.querySelectorAll(".product").forEach(function(card) {
             width: 220,
             height: 220
         });
+        
     }
+    const downloadBtn = document.createElement("button");
+
+downloadBtn.textContent = "Download QR";
+downloadBtn.className = "download-qr-btn";
+
+downloadBtn.onclick = function() {
+    const qrImage = qrBox.querySelector("img");
+    const qrCanvas = qrBox.querySelector("canvas");
+
+    let imageURL;
+
+    if (qrImage && qrImage.src) {
+        imageURL = qrImage.src;
+    } else if (qrCanvas) {
+        imageURL = qrCanvas.toDataURL("image/png");
+    } else {
+        alert("QR Code is not ready!");
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = imageURL;
+    link.download = dressName.replace(/\s+/g, "-") + "-QR.png";
+    link.click();
+};
+
+card.appendChild(downloadBtn);
 });
 
 
