@@ -219,8 +219,8 @@ document.querySelectorAll(".product").forEach(function(card) {
     if (typeof QRCode !== "undefined") {
         new QRCode(qrBox, {
             text: dressURL,
-            width: 120,
-            height: 120
+            width: 220,
+            height: 220
         });
     }
 });
