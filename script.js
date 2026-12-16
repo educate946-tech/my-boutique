@@ -126,3 +126,98 @@ document.querySelectorAll(".product").forEach(function(card) {
         });
     }
 });
+// Dynamic Fashion Assistant
+const fashionTips = {
+    "Elegant Pink Suit": {
+        jewellery: "Rose gold earrings and delicate pearl jewellery.",
+        hijab: "Soft beige, champagne or dusty pink hijab.",
+        styling: "Elegant straight shirt with a graceful dupatta."
+    },
+    "Classic Beige Suit": {
+        jewellery: "Golden jewellery with pearl details.",
+        hijab: "Coffee brown, ivory or soft olive hijab.",
+        styling: "Classic straight shirt with matching trousers."
+    },
+    "Floral Printed Suit": {
+        jewellery: "Simple earrings matching one colour in the print.",
+        hijab: "Choose a solid hijab matching a colour in the floral print.",
+        styling: "Keep the outfit balanced with a simple dupatta."
+    }
+};
+
+const currentTip = fashionTips[selectedDress];
+
+if (currentTip) {
+    const assistant = document.querySelector(".ai-assistant");
+
+    if (assistant) {
+        assistant.innerHTML += `
+            <div class="ai-personal-suggestion">
+                <h3>Suggestions for ${selectedDress}</h3>
+                <p><b>Jewellery:</b> ${currentTip.jewellery}</p>
+                <p><b>Hijab:</b> ${currentTip.hijab}</p>
+                <p><b>Styling:</b> ${currentTip.styling}</p>
+            </div>
+        `;
+    }
+    "Royal Maroon Suit": {
+    jewellery: "Antique gold earrings and a delicate necklace.",
+    hijab: "Beige, champagne or maroon hijab.",
+    styling: "Classic straight shirt with elegant sleeves."
+},
+"Soft Lavender Suit": {
+    jewellery: "Silver or pearl jewellery.",
+    hijab: "White, grey or lavender hijab.",
+    styling: "Soft A-line shirt with matching trousers."
+},
+"Peach Elegance": {
+    jewellery: "Rose gold or pearl jewellery.",
+    hijab: "Cream, peach or beige hijab.",
+    styling: "Simple straight shirt with a soft dupatta."
+},
+"Lavender Floral Suit": {
+    jewellery: "Minimal silver earrings.",
+    hijab: "Plain lavender or soft grey hijab.",
+    styling: "Keep stitching simple to highlight the print."
+},
+"Rose Gold Suit": {
+    jewellery: "Rose gold bangles and earrings.",
+    hijab: "Champagne, cream or dusty pink hijab.",
+    styling: "Elegant shirt with delicate neckline details."
+},
+"Sage Green Suit": {
+    jewellery: "Gold or pearl jewellery.",
+    hijab: "Ivory, beige or sage green hijab.",
+    styling: "Straight shirt with a coordinated dupatta."
+},
+"Ivory Classic Suit": {
+    jewellery: "Gold, pearl or kundan-style jewellery.",
+    hijab: "Coffee, beige or ivory hijab.",
+    styling: "Classic embroidered shirt with straight trousers."
+},
+"Dusty Pink Suit": {
+    jewellery: "Rose gold or pearl earrings.",
+    hijab: "Mauve, cream or dusty pink hijab.",
+    styling: "Soft A-line shirt with a matching dupatta."
+},
+"Sky Blue Suit": {
+    jewellery: "Silver or pearl jewellery.",
+    hijab: "White, navy or sky blue hijab.",
+    styling: "Straight shirt with subtle detailing."
+},
+"Golden Beige Suit": {
+    jewellery: "Antique gold jewellery.",
+    hijab: "Brown, cream or champagne hijab.",
+    styling: "Traditional shirt with elegant sleeves."
+},
+"Blush Pink Suit": {
+    jewellery: "Pearl or rose gold jewellery.",
+    hijab: "Ivory, blush or soft grey hijab.",
+    styling: "Graceful straight shirt with a light dupatta."
+},
+"Royal Purple Suit": {
+    jewellery: "Silver or gold statement earrings.",
+    hijab: "Lavender, silver-grey or cream hijab.",
+    styling: "Elegant long shirt with coordinated trousers."
+}
+}
