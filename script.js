@@ -335,4 +335,103 @@ if (productSection) {
     productSection.appendChild(printBtn);
 }
 
+const uploadInput = document.getElementById("dressUpload");
+const generateButton = document.getElementById("generateAI");
+const aiStatus = document.getElementById("aiStatus");
+const aiGeneratedImage = document.getElementById("aiGeneratedImage");
+
+if (uploadInput && generateButton) {
+    generateButton.addEventListener("click", async function () {
+        const file = uploadInput.files[0];
+
+        if (!file) {
+            aiStatus.textContent = "Please upload your dress photo first.";
+            return;
+        }
+
+        try {
+            aiStatus.textContent = "Preparing your dress photo...";
+            generateButton.disabled = true;
+
+            const originalImage = new Image();
+            const imageURL = URL.createObjectURL(file);
+
+            originalImage.src = imageURL;
+
+            await new Promise((resolve, reject) => {
+                originalImage.onload = resolve;
+                originalImage.onerror = reject;
+            });
+
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(
+                512 / originalImage.width,
+                512 / originalImage.height,
+                1
+            );
+
+            canvas.width = Math.round(originalImage.width * scale);
+            canvas.height = Math.round(originalImage.height * scale);
+
+            const context = canvas.getContext("2d");
+            context.drawImage(
+                originalImage,
+                0, 0,
+                canvas.width,
+                canvas.height
+            );
+
+            URL.revokeObjectURL(imageURL);
+
+            const photoBlob = await new Promise(resolve => {
+                canvas.toBlob(resolve, "image/jpeg", 0.9);
+            });
+
+            if (!photoBlob) {
+                throw new Error("Could not prepare the photo.");
+            }
+
+            const formData = new FormData();
+
+            formData.append(
+                "prompt",
+                "Create an elegant stitched Pakistani women's outfit based on the reference dress image. Preserve its original fabric colours, embroidery, patterns and design details. Show a beautiful professional fashion catalogue photograph."
+            );
+
+            formData.append("dressImage", photoBlob, "dress.jpg");
+
+            aiStatus.textContent = "AI is creating your fashion look. Please wait...";
+
+            const response = await fetch(
+                "https://my-boutique-ai.educate946.workers.dev",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            if (!response.ok) {
+                const error = await response.text();
+                throw new Error(error);
+            }
+
+            const resultBlob = await response.blob();
+
+            if (!resultBlob.type.startsWith("image/")) {
+                throw new Error("AI did not return an image.");
+            }
+
+            aiGeneratedImage.src = URL.createObjectURL(resultBlob);
+            aiGeneratedImage.style.display = "block";
+
+            aiStatus.textContent = "Your AI fashion look is ready!";
+
+        } catch (error) {
+            aiStatus.textContent = "Error: " + error.message;
+        } finally {
+            generateButton.disabled = false;
+        }
+    });
+}
+
 
