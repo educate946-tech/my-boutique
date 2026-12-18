@@ -252,5 +252,73 @@ downloadBtn.onclick = function() {
 
 card.appendChild(downloadBtn);
 });
+const printBtn = document.createElement("button");
+
+printBtn.textContent = "Print All QR Labels";
+printBtn.className = "print-qr-btn";
+
+printBtn.onclick = function() {
+    const labels = [];
+
+    document.querySelectorAll(".product").forEach(function(card) {
+        const name = card.querySelector("h3")?.textContent.trim();
+        const qr = card.querySelector(".product-qr img");
+
+        if (name && qr) {
+            labels.push(`
+                <div class="label">
+                    <h3>${name}</h3>
+                    <img src="${qr.src}">
+                    <p>MY Boutique</p>
+                </div>
+            `);
+        }
+    });
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        alert("Please allow pop-ups for this website.");
+        return;
+    }
+
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>MY Boutique QR Labels</title>
+            <style>
+                body {
+                    font-family: Arial;
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 15px;
+                    text-align: center;
+                }
+                .label {
+                    border: 1px solid #999;
+                    padding: 10px;
+                    page-break-inside: avoid;
+                }
+                .label img {
+                    width: 130px;
+                    height: 130px;
+                }
+            </style>
+        </head>
+        <body>
+            ${labels.join("")}
+            <script>
+                window.onload = function() {
+                    window.print();
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+};
+
+document.body.appendChild(printBtn);
 
 
