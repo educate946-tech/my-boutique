@@ -319,6 +319,10 @@ printBtn.onclick = function() {
     printWindow.document.close();
 };
 
-document.body.appendChild(printBtn);
+const productSection = document.querySelector(".products");
+
+if (productSection) {
+    productSection.appendChild(printBtn);
+}
 
 
