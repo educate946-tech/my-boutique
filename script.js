@@ -439,10 +439,16 @@ if (uploadInput && generateButton) {
                 output.style.display = "block";
             }
 
-            aiStatus.textContent = "All 3 stitching looks are ready!";
+                        aiStatus.textContent = "All 3 stitching looks are ready!";
 
+        } catch (error) {
+            aiStatus.textContent = "Error: " + error.message;
+        } finally {
+            generateButton.disabled = false;
         }
-                } catch (error) {
+    });
+}
+{
             aiStatus.textContent = "Error: " + error.message;
         } finally {
             generateButton.disabled = false;
