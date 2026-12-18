@@ -517,6 +517,9 @@ if (uploadInput && generateButton) {
             for (let i = 0; i < prompts.length; i++) {
                 const item = prompts[i];
                 const output = document.getElementById(item.id);
+                if (!output) {
+    throw new Error("Image element not found: " + item.id);
+}
 
                 aiStatus.textContent =
                     "Generating look " + (i + 1) + " of 3: " + item.name;
