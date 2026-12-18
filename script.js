@@ -78,6 +78,11 @@ const dresses = {
         price: "Rs. 4,800",
         description: "Premium royal purple unstitched suit.",
         image: "https://placehold.co/350x400?text=Royal+Purple"
+    },
+        "Beige Maroon Embroidered Suit": {
+        price: "Rs. 4,500",
+        description: "Beautiful beige and deep maroon embroidered 3-piece suit.",
+        image: "beige-maroon-suit.webp"
     }
 };
 
@@ -156,6 +161,11 @@ const fashionTips = {
         jewellery: "Silver or gold statement earrings.",
         hijab: "Lavender, silver-grey or cream.",
         styling: "Long shirt with coordinated trousers."
+    },
+        "Beige Maroon Embroidered Suit": {
+        jewellery: "Antique gold jewellery with maroon stones.",
+        hijab: "Beige, maroon or champagne.",
+        styling: "Elegant straight shirt with embroidered sleeves."
     }
 };
 
