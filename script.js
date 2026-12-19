@@ -351,12 +351,14 @@ const prompts = [
     "Create a realistic Pakistani women's A-line shirt outfit using the exact uploaded fabric. Preserve original colors, print and embroidery.",
     "Create a realistic Pakistani women's frock-style outfit using the exact uploaded fabric. Preserve original colors, print and embroidery.",
 
-"Create a photorealistic matching jewellery set inspired by the exact colors and embroidery of the uploaded fabric. Show elegant earrings, a necklace and matching bangles arranged beautifully on a jewellery display. Jewellery only. Do not show any clothes, fabric pieces, dress, mannequin or fabric layout. Make the jewellery clearly visible, detailed and suitable for a Pakistani festive outfit.",
+
+"Create a luxury jewellery product photograph of a complete Pakistani bridal jewellery set: one necklace, matching earrings, and bangles. Use the uploaded fabric ONLY as a color and embroidery reference. Create actual wearable jewellery with gold details and stones matching the fabric colors. Display jewellery neatly on a clean cream-colored jewellery display. The jewellery must be the main subject and clearly visible. Absolutely no clothes, no fabric, no dress, no textile flat lay.",
+
 
 "Create a photorealistic portrait of a beautiful adult Pakistani female fashion model wearing an elegant outfit inspired by the uploaded fabric. Show the hairstyle properly styled on her own head, with her full head, face, hair and shoulders clearly visible. Create a graceful hairstyle with soft curls and an elegant hair accessory matching the maroon outfit. The hairstyle must be worn by the model, NOT shown as a wig, mannequin head, hairpiece or separate object. Professional fashion photography, realistic human appearance.",
 
-"Create a photorealistic full-length fashion photograph of an adult Pakistani female model wearing a complete elegant outfit stitched from the exact uploaded fabric. Preserve the fabric's original color, print and embroidery. Style a beautiful matching hijab on the model's head, neatly framing her face and covering her hair and neck. Choose a hijab color that perfectly complements the outfit. Show the complete dress and hijab together clearly. The hijab must be worn by the model, not displayed separately. Professional Pakistani fashion photography, graceful and modest styling.",
 
+"Create a realistic full-length fashion photograph of an adult Pakistani female model wearing a complete beautifully stitched Pakistani outfit inspired by the uploaded fabric. Preserve its exact color, print and embroidery on the dress. The model must wear a matching elegant hijab on her own head, covering her hair and neck and neatly framing her face. Show her complete outfit from head to toe. The dress and hijab must be worn together by the same model. Use a hijab color that complements the dress. Modest Pakistani fashion catalogue photography. Do not show a separate hijab, fabric display, mannequin or clothing flat lay.",
 ];
 
 const imageIds = [
