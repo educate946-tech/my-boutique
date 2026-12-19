@@ -345,13 +345,25 @@ if (productSection) {
     const workerURL =
         "https://my-boutique-ai.educate946.workers.dev";
 
-    const prompts = [
-        "Create a realistic Pakistani women's straight shirt stitching design using the exact uploaded fabric. Preserve its original color, print, embroidery and fabric details. Show a complete elegant outfit.",
-        "Create a realistic Pakistani women's A-line shirt stitching design using the exact uploaded fabric. Preserve its original color, print, embroidery and fabric details. Show a complete elegant outfit.",
-        "Create a realistic Pakistani women's frock-style shirt stitching design using the exact uploaded fabric. Preserve its original color, print, embroidery and fabric details. Show a complete elegant outfit."
-    ];
+   
+const prompts = [
+    "Create a realistic Pakistani women's straight shirt outfit using the exact uploaded fabric. Preserve original colors, print and embroidery.",
+    "Create a realistic Pakistani women's A-line shirt outfit using the exact uploaded fabric. Preserve original colors, print and embroidery.",
+    "Create a realistic Pakistani women's frock-style outfit using the exact uploaded fabric. Preserve original colors, print and embroidery.",
+    "Create a beautiful matching jewellery collection inspired by the exact colors and embroidery of the uploaded fabric. Show earrings, necklace and bangles.",
+    "Create an elegant hairstyle inspiration suitable for the outfit made from the uploaded fabric.",
+    "Create a beautiful matching hijab and dupatta styling inspiration using colors from the uploaded fabric."
+];
 
-    const imageIds = ["aiImage1", "aiImage2", "aiImage3"];
+const imageIds = [
+    "aiImage1",
+    "aiImage2",
+    "aiImage3",
+    "jewelleryImage",
+    "hairstyleImage",
+    "hijabImage"
+];
+
 
     generateBtn.addEventListener("click", async function () {
         const file = uploadInput.files[0];
