@@ -351,7 +351,7 @@ const prompts = [
     "Create a realistic Pakistani women's A-line shirt outfit using the exact uploaded fabric. Preserve original colors, print and embroidery.",
     "Create a realistic Pakistani women's frock-style outfit using the exact uploaded fabric. Preserve original colors, print and embroidery.",
     "Create a beautiful matching jewellery collection inspired by the exact colors and embroidery of the uploaded fabric. Show earrings, necklace and bangles.",
-    "Create an elegant hairstyle inspiration suitable for the outfit made from the uploaded fabric.",
+"Create a photorealistic portrait of a beautiful adult Pakistani female fashion model wearing an elegant outfit inspired by the uploaded fabric. Show the hairstyle properly styled on her own head, with her full head, face, hair and shoulders clearly visible. Create a graceful hairstyle with soft curls and an elegant hair accessory matching the maroon outfit. The hairstyle must be worn by the model, NOT shown as a wig, mannequin head, hairpiece or separate object. Professional fashion photography, realistic human appearance."
     "Create a beautiful matching hijab and dupatta styling inspiration using colors from the uploaded fabric."
 ];
 
