@@ -386,7 +386,7 @@ const imageIds = [
         try {
             for (let i = 0; i < prompts.length; i++) {
                 status.textContent =
-                    `Generating stitching look ${i + 1} of 3...`;
+                   status.textContent = `Generating fashion image ${i + 1} of ${prompts.length}...`;
 
                 const formData = new FormData();
                 formData.append("prompt", prompts[i]);
@@ -418,7 +418,7 @@ const imageIds = [
                 img.style.display = "block";
             }
 
-            status.textContent = "All 3 stitching looks generated successfully!";
+          status.textContent = "All 6 fashion images generated successfully!";
 
         } catch (error) {
             console.error("MY Boutique AI Error:", error);
