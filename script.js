@@ -335,3 +335,86 @@ if (productSection) {
     productSection.appendChild(printBtn);
 }
 
+(function () {
+    const generateBtn = document.getElementById("generateAI");
+    const uploadInput = document.getElementById("dressUpload");
+    const status = document.getElementById("aiStatus");
+
+    if (!generateBtn || !uploadInput || !status) return;
+
+    const workerURL =
+        "https://my-boutique-ai.educate946.workers.dev";
+
+    const prompts = [
+        "Create a realistic Pakistani women's straight shirt stitching design using the exact uploaded fabric. Preserve its original color, print, embroidery and fabric details. Show a complete elegant outfit.",
+        "Create a realistic Pakistani women's A-line shirt stitching design using the exact uploaded fabric. Preserve its original color, print, embroidery and fabric details. Show a complete elegant outfit.",
+        "Create a realistic Pakistani women's frock-style shirt stitching design using the exact uploaded fabric. Preserve its original color, print, embroidery and fabric details. Show a complete elegant outfit."
+    ];
+
+    const imageIds = ["aiImage1", "aiImage2", "aiImage3"];
+
+    generateBtn.addEventListener("click", async function () {
+        const file = uploadInput.files[0];
+
+        if (!file) {
+            status.textContent = "Please upload your dress fabric photo first.";
+            return;
+        }
+
+        generateBtn.disabled = true;
+
+        imageIds.forEach(function (id) {
+            const img = document.getElementById(id);
+            if (img) {
+                img.style.display = "none";
+                img.removeAttribute("src");
+            }
+        });
+
+        try {
+            for (let i = 0; i < prompts.length; i++) {
+                status.textContent =
+                    `Generating stitching look ${i + 1} of 3...`;
+
+                const formData = new FormData();
+                formData.append("prompt", prompts[i]);
+                formData.append("dressImage", file);
+
+                const response = await fetch(workerURL, {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(errorText);
+                }
+
+                const blob = await response.blob();
+
+                if (!blob.type.startsWith("image/")) {
+                    throw new Error("Worker did not return an image.");
+                }
+
+                const img = document.getElementById(imageIds[i]);
+
+                if (!img) {
+                    throw new Error("Image element not found: " + imageIds[i]);
+                }
+
+                img.src = URL.createObjectURL(blob);
+                img.style.display = "block";
+            }
+
+            status.textContent = "All 3 stitching looks generated successfully!";
+
+        } catch (error) {
+            console.error("MY Boutique AI Error:", error);
+            status.textContent = "AI Error: " + error.message;
+
+        } finally {
+            generateBtn.disabled = false;
+        }
+    });
+})();
+
